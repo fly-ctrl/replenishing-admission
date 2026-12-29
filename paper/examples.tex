@@ -1,0 +1,229 @@
+\section{Matching bounds at four and five units}\label{sec:examples}
+
+The two instances use the same sequence of refill and purchase tests.
+At four units it determines a nonlinear factor, and at five it forces
+enough distinct histories to give a sharp memory statement.
+
+\subsection{An alternating sequence of tests}
+
+Let $B\ge2$ and $Z=r_0-BD$. At stock one suppose an increasing viable
+row has the tail bound
+\begin{equation}\label{eq:tail}
+     P_x\le Z+(x-j)D+aS\qquad(j\le x\le B).
+\end{equation}
+This holds with $j=1$, $S=0$ after a refill from $U_0$.
+The last column gives $r_1\le r_0-jD+aS$. Suppose $j<B$ and
+\begin{equation}\label{eq:press}
+ 1<l\le jD/a-S,\qquad p\ge\max(1,Z+aS-jl).
+\end{equation}
+We claim that \eqref{eq:tail} holds at some viable stock-one row with
+$(j,S)$ replaced by $(j+1,S+p)$.
+
+Normalize $P$ to $(Q,t)$. By \eqref{eq:bill} the purchase leading to
+stock zero requires $t\ge l$. Thus $Q_0\le Q_j-jl\le Z+aS-jl$.
+Refill to stock two. The next normalized threshold is at most
+$\max(1,(CQ)_1)=\max(1,Q_0)\le p$, by nonnegativity and the refusal
+slope if that threshold exceeds 1. Purchase back to stock one. A viable
+row for this return is at most $CQ+ap$, giving the claim. This calculation
+uses the price of a possible purchase from stock one to constrain a
+\emph{different} edge, its refill. All actions at that state have to use
+the same row.
+
+\subsection{Four units and prices in \texorpdfstring{$[1,6]$}{[1,6]}}\label{sec:four}
+
+Let
+\[
+ P_*(X)=X^5+13X^4+65X^3-52X^2-1056X-1392.
+\]
+Writing $X=3+y$ gives
+$y^5+28y^4+311y^3+1505y^2+2196y-1977$.
+Thus $P_*$ increases strictly above 3. Direct evaluation at
+\[
+  L_4=361065288347/10^{11},\qquad H_4=361065288348/10^{11}
+\]
+gives opposite signs, negative then positive. Write $\alpha$ for the
+unique root in this interval, approximately $3.610652883473$.
+
+\term{Necessity}
+It suffices to consider $3.610\le a\le3.611$. Any feasible smaller factor
+can be raised to $3.610$, which we will exclude. Define
+\begin{align*}
+ R&=2a+a^2/2,& h&=R/4,& Z_*&=R(1+a/4)-24,\\
+ u&=6/a,& v&=2u-1,& p&=Z_*+a-2v,\\
+ w&=3u-1-p,& Y&=Z_*+a(1+p),& q&=Y-3w .
+\end{align*}
+From $r_4=0$, inequality \eqref{eq:adv} successively gives
+$r_3\le a$, $r_2\le2a$, $r_1\le R$ and $r_0-r_1\le ah$.
+In particular $Z\le Z_*$. On this band rational endpoint bounds give
+\[
+ 2.1328\le Z_*\le2.147,\qquad
+ 1.661\le u\le1.6621,\qquad 1.094\le p\le1.115 .
+\]
+For example, $13.73605\le R\le13.741661$ by monotonicity, and
+$p=Z_*+a+2-4u$. Hence $Z_*-u<1$, $v,w>1$, and
+$q\ge2.1328+3.610(2.094)-3(3\cdot1.6621-1-1.094)>1$.
+
+Apply \eqref{eq:press} three times with the pairs $(l,p_{\rm step})$
+equal to $(u,1)$, $(v,p)$ and $(w,q)$ in order. We reach $j=4$ with
+$S=1+p+q$, so $r_1\le r_0-24+a(1+p+q)$. It follows that
+\[
+ 0\le8\bigl(ah+a(1+p+q)-24\bigr)=P_*(a).
+\]
+The equality is polynomial expansion after cancelling the terms with
+denominator $a$. Thus every feasible factor is at least $\alpha$.
+
+\term{Sufficiency}
+In Table~\ref{tab:four}, set $a=\alpha$, $b=a/2$ and $E_i=Z_*+6i$.
+Use the preceding definitions for all other symbols. The first row is
+initial. Columns $\uparrow$ and $\downarrow$ give the destination indices
+on a refill and a purchase. A dash indicates an impossible purchase.
+In particular, $au=6$ and $Y+aq=4h$ close the two limiting purchase
+constraints. The exact sign check below verifies all remaining constraints.
+
+\begin{table}[htbp]
+\centering
+\small\setlength{\arraycolsep}{5.6pt}\renewcommand{\arraystretch}{1.12}
+$\begin{array}{@{}rrcrr@{\qquad}ccccc@{}}
+\toprule
+\hdr{state}& n&t&\uparrow&\downarrow&P_0&P_1&P_2&P_3&P_4\\
+\midrule
+\tableinput four-rows.tex
+\bottomrule
+\end{array}$
+\caption{A 14-state certificate for $A_4(6)$. Its entries lie in
+$\Q(\alpha)$. At state 6 the stock is zero.}\label{tab:four}
+\end{table}
+
+\term{Degree}
+Reduce $P_*$ modulo 5. A reducible monic quintic over a field has a
+monic factor of degree one or two. For a short coprimality check put
+$f=X^5-2X^4-2X^2-X-2$ in $\mathbb F_5[X]$. Repeated reduction gives
+\[
+ X^{25}-X\equiv r=2X^4+2X^3+2X^2+X-1\pmod{f},
+ \qquad
+ (-X-2)f+(-2X^2+2X-2)r=1 .
+\]
+Every irreducible linear or quadratic factor divides $X^{25}-X$,
+since its roots lie in the field with 25 elements. Thus $f$ is
+irreducible. Gauss's lemma gives degree five over $\Q$.
+The formal proof instead checks the five linear and 25 monic quadratic
+possibilities by their remainders.
+One can see the dimension directly in the table. Write the thresholds
+in states $0,2,4,8,11$ as rows of coefficients in the ordered basis
+$1,a,a^2,a^3,a^4$, substituting for $u$ as in Section~\ref{sec:margins}.
+Their determinant is $-1/29696$. All five states have positive stock.
+
+\subsection{Five units and factor five}\label{sec:five}
+
+For this calculation multiply prices, credits, costs and price bounds by
+$L=70577$. The smallest price is now $L$, the largest is $U=LD$ and
+the candidate maximum is $U_*=1046900$. We keep the notation $r_n$
+for the scaled costs. Formulae involving the minimum price use $L$
+in place of 1. Suppose $U\ge U_*$ is feasible.
+
+\term{The first return}
+From \eqref{eq:adv}, the costs $r_4,r_3,r_2,r_1$ are at most
+$5L,10L,20L,40L$, respectively. Since $r_0\ge5U$,
+$h=(r_0-r_1)/5>5L$. At stock one the restart row is a line of slope
+$h$ and last column $r_1$. Its refill has column 1 equal to $r_1-5h$
+and last column $r_1-h$. The next threshold $s$ at stock two must
+pay for a possible return to stock one, giving $s\ge h/5>L$. By the
+slope condition $s\le r_1-5h$. Rearrangement yields
+\begin{equation}\label{eq:contact}
+ 26r_0\le51r_1,\qquad r_0\le5537580,\qquad
+ Z=r_0-5U\le303080 .
+\end{equation}
+
+\term{Finding the candidate}
+The numbers can be recovered before choosing integer units. Divide the
+costs by $L$ and try equality in the first return, giving $r_1/L=40$
+and $r_0/L=1020/13$. Start with $C_1=1020/13-5D$. At each step try
+the active bounds in \eqref{eq:press} above the price floor, setting
+\[
+ b_j=(1020/13-C_j-(5-j)D)/5,\qquad C_{j+1}=C_j+5(C_j-jb_j).
+\]
+Then $C_5-40=-4(70577D-1046900)/13$. Its zero suggests the displayed
+fraction. We now prove the bound without assuming any of these equalities.
+
+\term{Four more returns}
+The following substitutions in \eqref{eq:press} use
+$g_j=303080+5S_{j-1}$, $l_j=jU_*/5-S_{j-1}$,
+$p_j=g_j-jl_j$ and $S_j=S_{j-1}+p_j$.
+Every listed $l_j,p_j$ exceeds $L$.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$j$ & $S_{j-1}$ & $g_j$ & $l_j$ & $p_j$ & $S_j$\\
+\midrule
+1 & 0      & 303080  & 209380 & 93700  & 93700\\
+2 & 93700  & 771580  & 325060 & 121460 & 215160\\
+3 & 215160 & 1378880 & 412980 & 139940 & 355100\\
+4 & 355100 & 2078580 & 482420 & 148900 & 504000\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last tail gives $r_1\le r_0-5U+5S_4$. Combining with
+\eqref{eq:contact} yields
+\[
+ 5U\le r_0-r_1+5S_4\le (25/51)r_0+2520000
+       \le 5234500=5U_* .
+\]
+In particular equality at $U_*$ forces
+\begin{equation}\label{eq:tight}
+  r_0=5537580,\qquad r_1=2823080,\qquad Z=303080 .
+\end{equation}
+Table~\ref{tab:five} supplies the matching policy in the same integer
+units. This proves $F_5(5)=U_*/L$, and \eqref{eq:continuity} then
+gives $A_5(U_*/L)=5$.
+
+
+
+\subsection{Checking every inequality in the tables}\label{sec:margins}
+
+Here is an explicit, small arithmetic check for both tables. Verify the
+stock labels directly. Form a list of slacks by the following loop, where
+$L$ and $U$ denote the minimum and maximum displayed prices
+($1,6$ in Table~\ref{tab:four}). Let $P^+$ and $P^-$ denote the rows at
+the two indicated destination indices.
+\begin{enumerate}
+\item In every row include $t-L,U-t$. For every $x$ include $P_x$ and
+$P_{\max(0,x-1)}-P^+_x$. Also include $-P_x$ at state 0.
+\item For $x>0$ include $d=P_x-P_{x-1}$. Add $d-U$ at stock zero, or
+$d-t$ at positive stock with $t>L$.
+\item At positive stock include $P_x+at-P^-_x$ for all $x$, and
+$P_x+(a-1)t-P^-_{x-1}$ for $x>0$.
+\end{enumerate}
+Table~\ref{tab:five} has 735 such integers. Exactly 221 vanish and the
+least remaining value is 1. In Table~\ref{tab:four} substitute
+\[
+ u=(a^4+13a^3+65a^2-52a-1056)/232
+\]
+using $P_*(a)=0$. Multiply each slack by 232, reduce modulo the monic
+$P_*$, and write the remainder as $\sum_{i=0}^4 c_i a^i$ with integral
+$c_i$. For each nonzero remainder check
+\[
+      \sum_{i=0}^4 \min\{c_i L_4^i,c_i H_4^i\} > 232/10 .
+\]
+There are 378 slacks, 132 zero remainders and 246 strictly positive
+checks. Each threshold with a symbol other than 1 in a positive-stock row
+exceeds 1 by the same test. This is sufficient by
+Lemma~\ref{lem:sound}. The integer operations are reproduced in
+\code{proof\_tables.py}. The Lean kernel checks the weak inequalities
+needed for soundness directly.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.13}
+\setlength{\arraycolsep}{3.15pt}
+$\begin{array}{@{}rrrrr@{\qquad}rrrrrr@{}}
+\toprule
+\hdr{state}&n&t&\uparrow&\downarrow&P_0&P_1&P_2&P_3&P_4&P_5\\
+\midrule
+\tableinput five-rows.tex
+\bottomrule
+\end{array}$
+\caption{A 22-state certificate at $F_5(5)$. Divide $t$ and each $P_x$ by
+70577 for the normalized game. Only the first five columns are needed to
+operate the policy. State 0 is initial.}\label{tab:five}
+\end{table}

@@ -1,0 +1,184 @@
+\section{Restart rows and the contraction}\label{sec:restart}
+
+Assume throughout this section that $0\in\V_B$. Define the least flat
+credit, the stock-dependent price $v_n$, and the restart row $U_n$ by
+\begin{align}
+ r_n&=\inf\{s\in\R:(s,\ldots,s)\in\V_n\},&
+ v_0&=D,\quad v_n=\max\{1,(r_{n-1}-r_n)/a\}\quad(n>0),\label{eq:cost}\\
+ L(s,h)_x&=s-(B-x)h,&
+ U_n(x)&=[L(r_n,v_n)_x]_+ .\label{eq:restart}
+\end{align}
+Here $[z]_+=\max(0,z)$. The flat feasible sets are nonempty by repeated
+one-unit losses and closed by Lemma~\ref{lem:viable}. Thus $r_n$ is
+attained, $r_B=0$, and $r_n\ge0$. For any increasing viable row $P$ at
+stock $n$, $P_B\ge r_n$ by comparison with the flat row at $P_B$.
+The one-unit bound gives $1\le v_n\le D$. The normalized action of
+Lemma~\ref{lem:norm} at any such $P$ satisfies, when $n>0$,
+\begin{equation}\label{eq:bill}
+ r_{n-1}\le P_B+at.
+\end{equation}
+Indeed the purchase successor is increasing and has this last column.
+
+\begin{lemma}[Restart criterion]\label{lem:anchor}
+Each $U_n$ is viable. For $n=0$ or $v_n>1$ the line $L(r_n,v_n)$ is
+already nonnegative. If $P\in\V_n$ is increasing with every difference
+at most $v_n$, then $U_n\le P$.
+\end{lemma}
+\begin{proof}
+First normalize the flat row at $r_n$. At stock zero the differences
+of the resulting row are at least $D$. At positive stock with $v_n>1$,
+\eqref{eq:bill} forces $t\ge v_n$, so all differences are at least
+$v_n$. In either case that nonnegative row is bounded above by the line
+through the same last column of slope $v_n$. This proves its viability
+and in particular $r_0\ge BD$.
+
+The case $v_n=1$ needs a separate argument because a threshold of 1 permits
+no refusal. Write $J(s)_x=[s-B+x]_+$. Direct substitution gives
+\begin{equation}\label{eq:low}
+ J(s-a)\le C J(s),\qquad J(s)\le T_1 J(s-a).
+\end{equation}
+For the first inequality use $a\ge1$. For the second, the two upper
+bounds on column $x$ are $J(s-a)_x+a$ and, when $x<B$,
+$J(s-a)_{x+1}+a-1$. Both cover zero and $s-B+x$.
+
+If $J(s)$ is viable at $n-1$, then $J(s-a)$ is viable at $n$. To see
+this, at stocks $n-1+j<B$ for $j\ge1$ use the rows $J(s-ja)$ and
+always buy when offered. Purchases move one level back and refills one
+level forward by \eqref{eq:low}. Use the viable initial row of this chain
+upon returning to $n-1$, and the viable full zero row on reaching $B$.
+These links justify every finite depth by induction, including $n=B$.
+
+Inducting upward in $n$, the previous restart row is at most $J(r_{n-1})$.
+Thus $J(r_{n-1}-a)$ is viable and
+\begin{equation}\label{eq:lowcost}
+ r_n\le [r_{n-1}-a]_+ .
+\end{equation}
+For $v_n=1$ we also have $r_n\ge r_{n-1}-a$, so $U_n=J(r_n)$ is viable.
+Finally, the difference bound on $P$ gives
+$P_x\ge P_B-(B-x)v_n\ge L(r_n,v_n)_x$. Nonnegativity gives the criterion.
+\end{proof}
+
+The row $U_n$ can now receive any incoming link with allowance above it.
+We seek a uniform bound on the number of events before some restart is
+possible. For this purpose the following extension of the criterion is
+useful.
+
+\begin{lemma}[Straight rows]\label{lem:line}
+Suppose $1\le h\le D$, $s\ge r_n$, $L(s,h)\ge0$, and
+$C L(s,h)\in\V_{n^+}$. Then $L(s,h)\in\V_n$.
+\end{lemma}
+\begin{proof}
+If $h\le v_n$, the line dominates $U_n$. Otherwise $n>0$ and the
+threshold $h$ gives the purchase row
+$T_hL(s,h)=L(s+ah,h)$. Its last column satisfies
+$s+ah\ge r_n+a v_n\ge r_{n-1}$. It is nonnegative, and
+\begin{equation}\label{eq:back}
+ C L(s+ah,h)\ \ge\ L(s,h)
+\end{equation}
+because the translation $ah$ covers a one-column shift. Continue down
+in stock, adding $ah$ to the last column on every purchase, until the
+current $v_i$ is at least $h$. This happens by stock zero. The last row
+dominates a viable restart row. All intermediate lines have a valid refill
+link back by \eqref{eq:back}. The first has its assumed refill link.
+Refusals below $h$ are self-loops. Induction on the remaining horizon
+simultaneously for these lines proves viability.
+\end{proof}
+
+\begin{lemma}[Contraction]\label{lem:contract}
+Let $(Q,t)$ be a normalization of $P$ at stock $n$ as in
+Lemma~\ref{lem:norm}. Suppose $t\le h\le D$ and all differences of $Q$
+are at most $h$. Then
+\begin{equation}\label{eq:contract}
+       t\le v_n\qquad\text{or}\qquad (B+a)t\le(B+1)h .
+\end{equation}
+\end{lemma}
+\begin{proof}
+If both alternatives fail, $n>0$, $t>v_n\ge1$, and
+$at>h+B(h-t)$. Choose $u$ strictly between $v_n$ and $t$ with
+$au>h+B(h-t)$. Put $s=Q_B+au$ and $W=L(s,h)$. Then
+$s\ge r_{n-1}$ by \eqref{eq:cost}. Summing the upper and lower
+bounds $h$ and $t$ on the differences gives
+\[
+    W_x\le Q_x+au,\qquad
+    W_x-Q_x\ge au-(B-x)(h-t)>h .
+\]
+Hence $W$ is nonnegative and $CW\ge Q$. The latter uses a shift by at
+most one place on the line $W$. Apply Lemma~\ref{lem:line} at stock
+$n-1$ with the viable refill target $Q$. It gives $W\in\V_{n-1}$,
+so the larger row $Q+au$ is viable as well. This contradicts minimality
+in Lemma~\ref{lem:norm}.
+\end{proof}
+
+\subsection{A capacity-only scale}\label{sec:scale}
+
+Set $\lambda=(B+a)/(B+1)\ge1$. The factor by which the second alternative
+in \eqref{eq:contract} reduces the bound is $1/\lambda$. We need to
+control the number of such reductions even when $a$ is close to one.
+
+\begin{lemma}[Scale bound]\label{lem:scale}
+With $k=\lceil B/a\rceil$ one has
+\begin{equation}\label{eq:scale}
+ D\le k(a/B)(1+a/B)^{B-k}\le\lambda^{B+1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Normalize the flat row at $r_n$ for $n>0$. A threshold above 1 requires
+$r_n\ge Bt$. By \eqref{eq:bill},
+\begin{equation}\label{eq:adv}
+ r_{n-1}\le r_n+a\max(1,r_n/B).
+\end{equation}
+Iterate the increasing right side from $r_B=0$. The first $k$ iterations
+add $a$, after which the bound is multiplied by $1+a/B$ each time.
+Combine with $BD\le r_0$.
+
+For $x>0$, Bernoulli's inequality applied to
+$(1+x)/(1+1/k)$ gives
+\[
+ kx(1+1/k)^{k+1}\le(1+x)^{k+1}.
+\]
+Use this inequality with $k+1$ in place of $k$ and $x=1/k$ to see
+that $(1+1/k)^{k+1}$ decreases with $k$. Now take $x=a/B$, replace
+$(1+1/k)^{k+1}$ on the left by the smaller $(1+1/B)^{B+1}$, and
+multiply by $(1+x)^{B-k}$. Rearranging gives the second bound.
+\end{proof}
+
+\subsection{A common chain of purchases}\label{sec:chain}
+
+\begin{prop}[Monotone prices and discrete convexity]\label{prop:spine}
+For $1\le n\le B$,
+\[
+ v_n\le v_{n-1},\qquad r_n=[r_{n-1}-av_n]_+,\qquad
+ U_{n-1}\le T_{v_n}U_n .
+\]
+Consequently $2r_n\le r_{n-1}+r_{n+1}$ at every interior stock.
+If $v_n=1$ and $n<B$, also $U_{n+1}\le CU_n$.
+\end{prop}
+\begin{proof}
+The cost identity is immediate from \eqref{eq:cost} at $v_n>1$ and
+from \eqref{eq:lowcost} at $v_n=1$. To prove monotonicity, suppose
+$h=v_n>v_{n-1}$. Then $h>1$, $n\ge2$, and $a>1$ by
+Lemma~\ref{lem:scale}. Normalize $U_n=L(r_n,h)$. Its threshold must be
+at least $h$ by \eqref{eq:bill}. If larger, Lemma~\ref{lem:contract}
+with the threshold itself as upper bound (by Lemma~\ref{lem:norm})
+is impossible since $a>1$. Thus the threshold equals $h$. Each
+normalized difference is at least and at most $h$ and the last column
+is unchanged, so the row is still $U_n$. The purchase makes
+$W=U_n+ah=L(r_{n-1},h)$ viable at $n-1$.
+
+Normalize $W$. Its threshold $t$ must satisfy $t<h$ since $t\ge h$
+would again contradict \eqref{eq:contract} applied with bound $t$.
+The normalized purchase shows that $W+at$ is viable at $n-2$. Let
+$\delta=\min(a(h-t),(a-1)h)>0$. At $n-1$ use threshold $h$ on
+$W-\delta$. Its refill covers $U_n$, since the translation $ah-\delta$
+covers the shift by one column. It is nonnegative, and its purchase row
+$W-\delta+ah$ covers $W+at$. Refusals preserve it. This contradicts the
+minimal last column $r_{n-1}$.
+
+For $v_n>1$ the purchase row is a line through $r_{n-1}$ with slope
+$v_n\le v_{n-1}$ and is nonnegative. It covers $U_{n-1}$. For $v_n=1$
+use $U_{n-1}\le J(r_{n-1})$, $U_n\ge J(r_{n-1}-a)$ and \eqref{eq:low}.
+The refill claim follows from \eqref{eq:lowcost} and \eqref{eq:low}, using
+$J(s)=0$ for $s\le0$. Finally $r_{n-1}-r_n=\min(r_{n-1},av_n)$.
+Both arguments of this minimum are nonincreasing in $n$, proving
+discrete convexity.
+\end{proof}

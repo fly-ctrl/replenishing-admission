@@ -1,0 +1,4 @@
+# Solver and synthesis only. Validation and certificate checking need Python alone.
+z3-solver==5.5.0.0
+sympy==1.14.0
+mpmath==1.3.0

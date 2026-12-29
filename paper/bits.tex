@@ -1,0 +1,122 @@
+\section{Why five bits are necessary}\label{sec:bits}
+
+Continue in the scaled units $L=70577$, $U=1046900$, with $B=a=5$.
+A table lower bound alone would leave open whether arbitrary decision
+functions and refusal transitions could use fewer states. We work
+directly in the carrier of any optimal finite device.
+
+\subsection{Selecting rows without enlarging the device}
+
+For a state $s$ at stock $n$, let $W_s(x)$ be the supremum of
+$\OFF_x-5\,\ON_s$ over finite continuations and comparator choices.
+Use states for which all entries are finite. The initial state qualifies
+and has zero row. All such rows are increasing, nonnegative and viable.
+Each actual one-event successor of such a state also has finite entries
+by \eqref{eq:C} and \eqref{eq:R}, applied to its continuation.
+Whenever a row is available, choose a state at the same stock whose row
+is below it and minimal in coordinatewise order. Such a selection exists
+by finiteness, for instance by minimizing the sum among the rows below the
+given row. We call a state with such a minimal row selected. Multiple
+minimal rows can coexist.
+
+For a selected state define the cutoff
+\[
+   \tau_s=\sup\bigl(\{L\}\cup\{p\in[L,U]:s\text{ refuses }p\}\bigr).
+\]
+At zero stock this is $U$. Use $W=W_s$ and $\tau=\tau_s$ for brevity.
+The following implications refer to actual states in the original finite
+carrier. Selected successors need only have rows below the transition
+allowance. They need not be the original successors on a single run.
+
+\begin{enumerate}
+\item A refill has a selected destination of the right stock with row
+at most $CW$. This follows by bounding the actual destination and then
+selecting below it.
+\item If $s$ refuses $p$, its actual successor has the same stock and
+row at most $R_pW\le W$. The row is finite by this bound, so minimality
+forces equality. Hence if $\tau>L$, all differences of $W$ are at least
+$\tau$. In particular $\tau\le\max(L,W_5/5)$ and
+$\tau\le\max(L,W_1)$, using subscripts for columns.
+\item If $W_5<5U$, then $\tau<U$, and all $p>\tau$ in the interval are
+accepted. A selected destination of stock $n-1$ exists with row
+$V\le W+5\tau$. Indeed take prices decreasing to $\tau$ from above.
+For each price the comparator can wait, yielding $V\le W+5p$ after
+selection. Some destination repeats infinitely often. Passing to that
+subsequence proves the inequality for one common row. Thus
+\begin{equation}\label{eq:devicebill}
+                    r_{n-1}\le W_5+5\tau .
+\end{equation}
+\end{enumerate}
+
+\subsection{The forced states}
+
+Start at a selected full state with zero row. Follow the purchase
+destinations of item 3. Using item 2, successive upper bounds on cutoffs
+at stocks $5,4,3,2$ are $L,L,2L,4L$. The corresponding upper bounds on
+the last columns reached are $5L,10L,20L,40L$, all below $5U$.
+The last is exactly $r_1$ in \eqref{eq:tight}. Any strict loss along
+this chain would keep the final column strictly below that value.
+Consequently all four cutoff bounds are attained. Call the stock-two
+state of cutoff $4L$ state $A$.
+
+At the stock-one state, \eqref{eq:devicebill} and \eqref{eq:tight}
+force $\tau\ge542900$. Its selected refill destination $S$, of stock
+two, has last column at most $r_1-\tau$ and column 1 at most
+$r_1-5\tau$. Thus its cutoff $\sigma$ satisfies
+\[
+          108580\le\tau/5\le\sigma\le r_1-5\tau\le108580 .
+\]
+Here $\tau/5>L$ justifies using the slope at $S$. We have forced
+$\tau=542900$, $\sigma=108580$ and $W_S(1)\le108580$. A selected
+purchase destination from the stock-one state is empty with last
+column at most $5537580$. Its slope is at least $U$, so after a refill
+a selected stock-one row satisfies
+\begin{equation}\label{eq:device-tail}
+               W_x\le g_1+(x-1)U\quad(1\le x\le5)
+\end{equation}
+with $g_1=303080$.
+
+Now let $g_j,l_j,p_j$ be the entries in Section~\ref{sec:five}, and set
+$g_5=2823080$. The stock-one cutoff at step $j$ is at least $l_j$ and
+the cutoff of the following stock-two refill destination is at most $p_j$.
+All four pairs of bounds must be tight. To verify this directly, suppose
+$W_x\le z+(x-j)U$ for $x\ge j$ with $z\le g_j$. For $j=1,\ldots,4$ the
+last-column bound is below $5U$ both at stock one and after refilling.
+Equation~\eqref{eq:devicebill} and the identity
+$g_j+(5-j)U+5l_j=r_0$ force $\tau\ge l_j>L$.
+The refill destination has column 1 at most $z-j\tau\le p_j$.
+Hence its cutoff $\sigma\le p_j$ and purchasing there gives a stock-one
+tail with $j+1$ and
+\[
+                     z'=z+5\sigma\le g_j+5p_j=g_{j+1}.
+\]
+A strict inequality in $z$, $\tau$ or $\sigma$ makes the last bound
+strict, since $p_j>L$ and $j>0$. Starting with \eqref{eq:device-tail},
+any such loss would persist to $j=5$, contradicting $W_5\ge r_1=g_5$.
+This proves the claimed contacts. In total we have five distinct
+stock-one cutoffs and six distinct stock-two cutoffs.
+
+\subsection{The distinction invisible in the cutoff}
+
+Consider selected refill destinations from $A$ and $S$. Both have stock
+three, column 1 at most zero, and hence cutoff $L$. For $A$ use
+$W_A(5)\le20L$ with slope at least $4L$. For $S$ use
+$W_S(1)\le108580$ with slope at least $108580$. If a common destination
+existed, its row $W$ would satisfy
+\[
+ W_5\le W_A(4)\le16L=1129232,\qquad W_2\le W_S(1)\le108580 .
+\]
+Its purchase destination at stock two would have a row $V$ with
+$V_5\le1482117$ and $V_2\le461465$. Equation~\eqref{eq:devicebill}
+then forces its cutoff to be at least $(2823080-1482117)/5=268192.6$.
+This exceeds $L$, so the slope bound at column 2 requires the same
+cutoff to be at most $461465/2=230732.5$, a contradiction.
+In the original price units these incompatible bounds are $19/5$ and
+$85/26$, respectively.
+
+There must therefore be two distinct stock-three states with cutoff $L$
+in addition to the one of cutoff $2L$. Counting by stock from zero to
+five gives at least $1+5+6+3+1+1=17$ states. Table~\ref{tab:five} uses
+22 states. Since $16<17\le22\le32$, the minimum number of mutable bits
+is five. This completes Theorem~\ref{th:examples}. The exact state count
+between 17 and 22 remains undetermined.

@@ -1,0 +1,114 @@
+\section{Why the tree is finite}\label{sec:finite}
+
+Start a separate tree at each $U_n$. At a positive-stock root use price
+$v_n$ and the direct purchase link to $U_{n-1}$ from
+Proposition~\ref{prop:spine}. At an empty root use price $D$. Refills lead
+to the viable allowance $CU_n$ at $n^+$. The full root can refill to
+itself. The root tests hold by Lemma~\ref{lem:anchor}, including the slope
+at an empty root. All these first allowances have differences at most $D$.
+
+For any increasing viable allowance $P$ reached in a tree at stock $n$,
+apply the following procedure.
+\begin{enumerate}
+\item If $U_n\le P$, link back to that root and end the branch.
+\item Otherwise normalize $P$ to $(Q,t)$ by Lemma~\ref{lem:norm}.
+Use a new state with row $Q$ and price $t$. Generate its children with
+allowances $CQ$ and $T_tQ$ at the corresponding stocks.
+\end{enumerate}
+The second step is possible only at $0<n<B$ as long as all differences
+are at most $D$. The full root covers any nonnegative row there, and the
+empty root applies by Lemma~\ref{lem:anchor}. Each link shares its
+destination across all hidden stocks. The procedure uses viability as
+a mathematical existence test. Section~\ref{sec:algorithm} eliminates
+the need for an oracle to perform it.
+
+\subsection{The effect of a block of refills}
+
+Suppose the current allowance has all differences bounded above by
+$h\in[1,D]$. If expansion continues then $1\le v_n<h$ by the restart
+criterion. In particular $D>1$ and $\lambda>1$ by Lemma~\ref{lem:scale}.
+Define
+\[
+ I(h)=\{i:1\le i<B,\ v_i<h\},\qquad
+ c(h)=\max\bigl(\{1,h/\lambda\}\cup\{v_i:i\in I(h)\}\bigr).
+\]
+Thus $c(h)<h$. Apply Lemma~\ref{lem:contract} with bound $\max(h,t)$,
+which covers the new row by Lemma~\ref{lem:norm}. If $t>v_n$, then
+$\lambda t\le\max(h,t)$, so $\lambda t\le h$. In either case,
+\begin{equation}\label{eq:next}
+ t\le c(h).
+\end{equation}
+
+Keep the same $h$ for a block of $B$ refills, allowing any intervening
+purchases. After $j$ refills in the block, the first $j$ differences are
+at most $c(h)$ and all others are at most $h$. Indeed normalization and
+a purchase both preserve these individual bounds by \eqref{eq:coord}
+and \eqref{eq:next}. A refill inserts zero on the left, shifts the
+differences to the right and forgets the last one. This proves the claim
+by induction. At the end of the block we may replace $h$ by $c(h)$.
+
+\begin{figure}[htbp]
+\centering
+\newcommand{\fresh}{\colorbox{calm}{\makebox[1.7em]{$c$}}}
+\newcommand{\stale}{\colorbox{old}{\makebox[1.7em]{$h$}}}
+\newcommand{\nilcell}{\colorbox{calm}{\makebox[1.7em]{$0$}}}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}l@{\qquad}ccccc@{}}
+\small\sffamily Upper bounds & $\Delta_0$ & $\Delta_1$ & $\Delta_2$ & $\Delta_3$ & $\Delta_4$\\
+\midrule
+\small Before refill  &\fresh&\fresh&\stale&\stale&\stale\\
+\small After refill   &\nilcell&\fresh&\fresh&\stale&\stale\\
+\small After purchases &\fresh&\fresh&\fresh&\stale&\stale\\
+\bottomrule
+\end{tabular}
+\caption{One step of a block at $B=5$, with $c=c(h)<h$. Each entry is an
+upper bound. A purchase can raise the new zero to at most $c$. The
+proof uses no ordering among the actual differences.}\label{fig:block}
+\end{figure}
+
+\subsection{An integer rank and a size bound}
+
+Maintain an integer $\ell\ge0$ with $h\le\lambda^\ell$. Initially $h=D$
+and $\ell=B+1$ work by Lemma~\ref{lem:scale}. For any completed block
+the rank
+\[
+                         \ell+|I(h)|
+\]
+can be reduced by at least one. Indeed if $c(h)=1$ or $h/\lambda$,
+use $\ell-1$, legal since $h>1$. Otherwise $c(h)=v_i<h$ for some
+interior $i$. Keep $\ell$ and observe that $I(c(h))$ loses at least
+$i$ and gains no index. The initial rank is at most $2B$. Repeated
+prices among the $v_i$ cause no problem because the defining inequality
+in $I(h)$ is strict.
+
+For an explicit count define, after $j<B$ refills of a block, the integer
+\begin{equation}\label{eq:rank}
+       2\bigl[B(\ell+|I(h)|)-j\bigr]_++n .
+\end{equation}
+It starts at most $\dc$ after leaving a root. Whenever a new state is
+necessary we have $h>1$, hence $\ell\ge1$, so the bracket is positive.
+A purchase leaves the bracket unchanged and decreases $n$ by one.
+A refill decreases the positive part by at least one. Even when $j$
+resets from $B-1$ to zero, the block rank drops by at least one,
+offsetting the reset. Stock increases by at most one, so the entire
+integer in \eqref{eq:rank} decreases on either event.
+Thus after leaving a root there can be at most $\dc$
+further expansions along any branch. Rejections are self-loops throughout
+and use no part of this count.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}, finite realization]
+Each of the $B+1$ trees has at most $\sum_{i=0}^{\dc}2^i=2^{\dc+1}-1$
+states, counting its root at depth zero. Join all links
+to the designated roots. Each child row is below its incoming allowance
+and all local tests hold, so the resulting table is closed. The full root
+starts at $U_B=0$. By Lemma~\ref{lem:viable} every feasible policy supplies
+the premise $0\in\V_B$, and the construction proves sufficiency of this
+premise. Lemma~\ref{lem:sound} gives the reverse implication for
+certificates. The remaining attainment assertion follows below.
+\end{proof}
+
+The count concerns a particular representation. Merging distinct histories
+by lowering their common destination can reduce it substantially. An online
+implementation only needs a state index, a comparison on an offer, and a
+table lookup on an admission or a refill. The rows serve as proof data
+and are dispensable at execution time.

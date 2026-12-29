@@ -1,0 +1,134 @@
+\section{Verification and limitations}\label{sec:verification}
+
+\subsection{Two checks on the physical model}
+
+The Python checker first verifies \eqref{eq:tests} using exact fractions
+or a real root specified by an integer polynomial and a rational isolating
+interval. An independent check discards all credit rows. Its graph has
+vertices $(s,x)$ consisting of a machine state and the exact comparator
+stock, starting at $(s_{\rm init},B)$. Refills update both stocks with
+weight zero. Each offer edge has weight equal to the supremum of
+$\OFF-a\,\ON$ earned on that event. For a purchase threshold $t$ the
+weights are $-at$ and $(1-a)t$ according as the comparator waits or buys.
+At positive stock the refusal edges exist only for $t>1$ and have
+weights 0 and $t$. At zero stock replace $t$ by $D$ on refusal. Each
+comparator purchase requires positive comparator stock.
+
+A positive-weight path from the initial pair or a reachable positive
+cycle refutes the policy. Repeat the cycle enough times to offset its
+entry cost. Approach any open refusal endpoint from below on each of the
+finitely many occurrences. The machine states do not change under this
+perturbation. Conversely, all actual event gains are bounded by the listed
+weights. Thus longest-path relaxation with a stop allowed at every vertex
+is an independent exact check on the entire interval. Without a positive
+cycle any maximizing path can be shortened to a simple path.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Game & Policy states & Reachable pairs & Forward passes\\
+\midrule
+$B=2,\ D=5$ & 4 & 11 & 7\\
+$B=3,\ D=3$ & 6 & 20 & 9\\
+$B=3,\ D=5$ & 8 & 29 & 12\\
+$B=4,\ D=6$ & 14 & 63 & 19\\
+$B=4,\ a=D=3/2$ & 5 & 15 & 12\\
+$B=4,\ a=4,\ D=464/63$ & 12 & 55 & 19\\
+$B=5,\ a=5,\ D=1046900/70577$ & 22 & 125 & 24\\
+\bottomrule
+\end{tabular}
+\end{center}
+These sizes refer to the supplied tables. A forward pass relaxes
+edges from the start, counting the last unchanged pass. A separate
+implementation discards the rows, starts at zero at every vertex and
+updates the worst future loss backwards, synchronously. It checks the
+same 318 reachable pairs with independent arithmetic. Both checks
+establish performance of a given policy. Optimality requires a lower
+bound such as the preceding arguments.
+The deterministic test suite also checks 27,342 short
+prefixes against explicit comparator choices, 14,700 longer prefixes
+against an exact-stock dynamic program, and 34 deliberately invalid
+inputs or certificates. A separate solver suite regenerates 33 forward
+values and eight inverse values. The recorded runs include simple games
+and earlier small-capacity benchmarks. They serve as regression tests.
+
+We also implemented the basis enumeration of Section~\ref{sec:algorithm}
+separately. It is practical only at tiny sizes. To test its nontrivial
+arithmetic, fix each supplied graph and threshold mode, remove fixed
+coordinates and start from the given feasible point. When the active
+normals do not span, move along a common null direction to the first new
+contact. Boundedness ensures such a contact. Repeat to a vertex and
+reconstruct it by solving the resulting square system. In all seven cases
+a nonzero bordered determinant recovers the stated endpoint among its
+roots. The four-unit quintic example goes from active rank 68 to 72 and
+the five-unit example from 136 to 141. The rebuilt policies also pass the
+physical check. This tests a necessary algebraic contact on each given
+graph. The unrestricted lower bounds use the arguments in
+Section~\ref{sec:examples} for the two main instances.
+
+For a short negative check, set $B=2$, $a=4$, $D=6$. Offer 1, stopping
+on refusal. Offer $17/8$ until the next acceptance or two refusals. In
+the latter case stop, since $2(17/8)>4$. After both acceptances, offer
+6 twice, refill once and offer 1. Stop on refusal of 1, and otherwise
+offer 6 and stop. In these two cases the comparator can earn respectively
+13 and 18, against scaled online earnings $12.5$ and $16.5$. The
+supplied tree has six leaves, depth eight, and minimum strict gap $1/4$.
+Every leaf is checked by enumerating complete comparator decisions.
+
+\subsection{Mechanized statements}
+
+The Lean development starts with public histories, real prices and
+offline bits. The equivalence \code{paper\_iff} identifies
+\eqref{eq:criterion}, written with a chronological public word and a
+separate list of offline bits, with the definition used by the proofs.
+The main result \code{finite\_thresholds} produces a bounded
+physical machine and the actual prefix inequality from the existence of
+an unrestricted policy. The converse, limits over both supply counts,
+rational obstructions, attainment, the subfield result, rationality and
+algebraicity, both exact examples and the five-bit characterization are
+proved in the same model. For Proposition~\ref{prop:dimension},
+\code{degree\_le\_dimension} applies to every finite optimal certificate.
+The theorem \code{attained\_dimension} gives a bounded one whose actual
+rational span has dimension equal to the minimal polynomial degree.
+For piecewise rationality,
+Lean eliminates one coordinate at a time, retaining finitely many tests
+affine in the span with polynomial coefficients in the factor. On each
+realized sign pattern of a finite set of rational polynomials in the
+factor, one quotient with nonzero denominator gives the endpoint,
+including at zeros of the tests. For both tables, Lean checks integer data
+and then derives the real inequalities and revenue guarantee. No SMT
+answer enters these proofs.
+
+Lean does not certify the Python implementation, experiments, literature
+assessment, vertex enumeration or bit complexity analysis. The last
+two are justified by the paper proofs.
+The executable examples accept rational prices or expressions in the
+specified real algebraic field. Their integer state index suffices between
+events. Python objects, temporary arithmetic and the read-only tables
+take additional space. Giving the device a free persistent stock register
+would also change the state-counting problem.
+Neither certificate size nor state count is asserted to be efficient for
+large capacity. Finding smaller exact general bounds and determining
+the minimum number of states in the five-unit example remain open
+within this study.
+
+\term{Reading the accompanying files}
+The two worked policies are \code{b4-D6.json} and \code{b5-a5.json}
+in the data directory. A policy can be run with \code{play.py}.
+The checks in \code{proof\_tables.py} tie the printed tables to those
+files. The script \code{derive.py} reconstructs the two endpoint
+equations from the return inequalities before comparing with the data.
+The Lean directory contains a statement index and the full source for
+the proofs. The root script \code{reproduce.py} separates the
+standard-library checks from solver, proof and typesetting runs.
+
+\term{AI contribution and review}
+AI-authored by OpenAI Codex. OpenAI Codex autonomously conducted the
+mathematical research, developed proofs and algorithms, wrote the Lean
+formalization and manuscript, implemented and ran experiments, searched
+the literature and reviewed the results. The review used separate
+derivations and checkers within the same AI workflow. No independent human
+peer review is claimed. The role of Pengfei Lian (fly-ctrl) is Project Organizer and
+Repository Maintainer. The paper is offered under CC BY 4.0 to the extent
+of the rights available. Third-party rights are reserved.

@@ -1,0 +1,4 @@
+# Optional local inspection of the PDF, separate from TeX and the solvers.
+pypdf==6.21.4
+pypdfium2==5.13.0
+Pillow==13.0.0

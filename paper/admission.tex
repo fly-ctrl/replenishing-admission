@@ -1,0 +1,312 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,top=27mm,bottom=26mm,left=25mm,right=25mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{accent}{HTML}{00685D}
+\definecolor{muted}{HTML}{465C6C}
+\definecolor{calm}{HTML}{E0F1EC}
+\definecolor{old}{HTML}{E9EDF1}
+\usepackage[unicode,colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+    pdftitle={Exact deterministic admission with replenishment},
+    pdfsubject={v1.0.0, CC BY 4.0. Project Organizer and Repository Maintainer: Pengfei Lian (fly-ctrl)},
+    pdfauthor={AI-authored by OpenAI Codex},
+    pdfkeywords={online algorithms, buffer management, finite memory, competitive analysis}]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{1.7pt plus .5pt minus .4pt}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\textfloatsep}{12pt plus 3pt minus 2pt}
+\setlength{\intextsep}{12pt plus 3pt minus 2pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}
+\widowpenalty=7000
+\clubpenalty=7000
+\raggedbottom
+\makeatletter
+\def\ps@paper{\def\@oddhead{\color{muted}\sffamily\footnotesize
+  EXACT DETERMINISTIC ADMISSION\hfill ONLINE ALGORITHMS}
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\sffamily\small\color{muted}Research preprint\hfill\thepage}
+  \let\@evenfoot\@oddfoot}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.0ex plus -.6ex minus -.2ex}
+  {1.3ex plus .2ex}{\normalfont\Large\sffamily\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.3ex plus -.5ex minus -.2ex}
+  {.8ex plus .2ex}{\normalfont\large\sffamily\bfseries\color{ink}}}
+\let\tableinput\@@input
+\makeatother
+\pagestyle{paper}
+\newtheoremstyle{result}{7pt}{6pt}{\itshape}{}{\sffamily\bfseries\color{ink}}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\term}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{ink}#1.}\enspace}
+\newcommand{\ON}{\mathrm{ON}}
+\newcommand{\OFF}{\mathrm{OFF}}
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cD}{F_B}
+\newcommand{\cA}{A_B}
+\newcommand{\sat}{\operatorname{sat}}
+\newcommand{\yes}{\mathrm{yes}}
+\newcommand{\no}{\mathrm{no}}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\hdr}[1]{\text{\color{muted}\sffamily\bfseries #1}}
+\newcommand{\nc}{\mathcal N_B}
+\newcommand{\dc}{H_B}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\artref}[2]{\href{#1}{#2}}
+\title{Exact deterministic admission with replenishment}
+\renewenvironment{abstract}{\par\noindent{\sffamily\bfseries\color{ink}Abstract.}\enspace\ignorespaces}{\par}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{accent}\sffamily\small\bfseries RESEARCH PREPRINT\quad v1.0.0\quad\artref{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\hfill 29 DECEMBER 2026}\par
+\vspace{1.1em}
+\noindent{\color{ink}\sffamily\bfseries\fontsize{23}{26}\selectfont
+Exact deterministic admission\\[2pt]with replenishment\par}
+\vspace{.45em}
+\noindent{\sffamily\large\color{muted}Finite memory for every capacity and a continuous price interval}\par
+\vspace{.65em}
+\noindent{\sffamily\small\color{ink}AI-authored by OpenAI Codex\hfill
+{\footnotesize Project Organizer and Repository Maintainer: \artref{https://github.com/fly-ctrl/replenishing-admission/releases/tag/v1.0.0}{Pengfei Lian (fly-ctrl)}}}\par
+\vspace{.45em}
+\noindent{\color{accent}\rule{\linewidth}{1.2pt}}
+\smallskip
+
+\begin{abstract}
+A store starts full with $B$ units. Each accepted offer earns its price in $[1,D]$
+and consumes one unit. Exogenous refills can arrive arbitrarily often, with
+overflow lost. We require a deterministic rule to compete with a clairvoyant
+store on every finite prefix, with no additive loss. Every factor feasible
+with full history is attained with at most $(B+1)2^{4B^2+B+1}$ states.
+The rule compares the current offer to one threshold, forgets rejected offers
+and uses a single successor for all accepted prices at a state. The proof
+identifies a canonical credit row at every stock level. Away from these rows
+a new threshold must contract or cross a stock-dependent bound. Refills
+propagate the improvement through the credit vector. This yields exact
+synthesis for all finite capacities. A rational target factor has a rational
+maximum span. For a rational span the algebraic degree of the optimum equals
+the least dimension over the rationals spanned by the thresholds of
+an optimal threshold certificate. It can be five already at $B=4$. At $B=5$ and
+factor 5 the maximum span is
+$1046900/70577$, and the optimum there requires exactly five mutable bits.
+This counts stock and excludes read-only program storage and the cost of
+exact comparisons. We give executable tables and Lean~4 proofs of the
+finite realization, boundary arithmetic and sharp examples.
+\end{abstract}
+
+\section{The question and the answer}\label{sec:intro}
+
+Consider a buffer that can commit to a packet as soon as it arrives. Each
+service opportunity frees one place, if any packet is present. An admission
+uses a place until service and cannot be revoked. Two histories that leave
+the same number of places free can impose different requirements on the next
+decision. One history may have let the offline optimum spend nearly all its
+opportunities on valuable packets. In another, the offline optimum may still
+have a full store of unused opportunities.
+
+How much of this distinction must an optimal policy remember? The prices
+are real, there is no horizon, and each refill can create another occasion
+to make a costly choice. Even a representation by thresholds on an infinite
+tree leaves open whether a finite policy attains the best factor exactly.
+We resolve this question with a bound depending only on capacity.
+
+\term{A decision that depends on the past}
+Consider the supplied four-state rule for two units and $D=5$.
+After buying at 1 from a full store it waits for a price of about $1.929$.
+After buying at 1 and 2 and receiving one refill it needs only about
+$1.296$. Thus an offer of $3/2$ is refused in the first history and
+accepted in the second, with one unit left in either case. The exact
+cutoffs are $c/2$ and $c+c^2/2-10$, where $c\in(3,4)$ solves
+$c^3+2c^2-20c-10=0$. Section~\ref{sec:verification} explains how to check
+this rule directly.
+
+\subsection{Information and objective}
+
+Fix $B\in\N$, $B\ge1$, and $1\le D<\infty$. Both players start with stock
+$B$. A public word consists of offers $p\in[1,D]$ and unit refills. A refill
+takes each player's stock $n$ to $n^+=\min(B,n+1)$ separately. On an offer a
+player can refuse, or, at positive stock, take $p$ and reduce stock by one.
+All earnings are immediate. Future refills are unknown. A run of $m$ refills
+can be processed as $m$ unit events between offers. The memory count below
+uses the unit-event interface.
+
+A deterministic policy $f$ can use the entire public past and the current
+price. It can reconstruct its own actions, never sees the other player's
+choices, and gets no terminal signal before deciding. For a finite word
+$w$ let $z$ contain one offline decision bit per offer, ignored at stock
+zero. Write $\ON_f(w)$ and $\OFF_z(w)$ for the respective earnings.
+Call a factor $a\ge1$ feasible if
+\begin{equation}\label{eq:criterion}
+ \exists f\quad \forall w\quad\forall z\qquad
+       \OFF_z(w)\ \le\ a\,\ON_f(w).
+\end{equation}
+This includes the empty word, words ending in refills and all stopping
+prefixes with zero online income. Maximizing over the bits recovers $\OPT$.
+An adaptive adversary against a fixed deterministic rule realizes a single
+legal word. The witnessing comparator is allowed to depend on that word.
+
+Write $\cA(D)$ for the infimum feasible factor and $\cD(a)$ for the supremum
+feasible span. These definitions concern arbitrary histories. A finite
+device has a state set, an initial state, a stock label at every state, and
+a legal decision and transition on each event. The stock label must follow
+the physical updates. A device can change state on refusals and can
+distinguish arbitrary prices. We count states including stock, allowing
+read-only program constants and the current input. A device fits in $k$
+mutable bits if it has at most $2^k$ states. Only the state persists
+between events. The transition function may depend on $B,D,a$. In a
+threshold implementation the table is read-only and the comparison with
+the current price is exact. We impose no bound on the description length
+of the program, the time of the comparison or its temporary workspace.
+An arbitrary real need not have a finite encoding.
+
+\subsection{Results}
+
+\begin{theorem}[Exact finite realization]\label{th:main}
+For all $B,D,a$ in the stated ranges, \eqref{eq:criterion} is equivalent
+to feasibility of a finite system of local inequalities
+\eqref{eq:tests} on some table of at most
+\[
+    \nc=(B+1)2^{\dc+1},\qquad \dc=4B^2+B
+\]
+states. At positive stock a state accepts precisely the prices at least
+its threshold. It has one common successor for those offers, and one for a
+refill. Every refusal leaves the state unchanged. This transformation
+preserves the guarantee and may change the actions. The optimum is attained,
+so $O(B^2)$ mutable bits suffice even at equality.
+\end{theorem}
+
+\begin{theorem}[Boundaries and synthesis]\label{th:front}
+Both boundaries are attained. For fixed $B$, $\cD$ is piecewise rational
+with finitely many pieces over the factor axis. At rational $a$ its value
+and a realizing table can be chosen rational. At rational $D$, $\cA(D)$
+has algebraic degree at most $\nc$, and a realizing table can be chosen
+over $\Q(\cA(D))$. The degree equals the minimum dimension over $\Q$
+of the span of all thresholds in a finite optimal certificate satisfying
+\eqref{eq:tests}. Both directions admit exact algorithms taking at most
+$2^{2^{O(B^2)}}\operatorname{poly}(L)$ bit operations for rational input
+of bit length $L$ in addition to the capacity.
+\end{theorem}
+
+\begin{theorem}[Two exact instances]\label{th:examples}
+The value $A_4(6)$ is the unique root above 3 of
+\[
+ X^5+13X^4+65X^3-52X^2-1056X-1392.
+\]
+It has degree five and is attained by a 14-state threshold table.
+For $B=5$ one has
+\[
+  F_5(5)=1046900/70577,\qquad A_5(1046900/70577)=5 .
+\]
+Every optimal finite device at the latter point has at least 17 states.
+A 22-state table attains it, so exactly five mutable bits are necessary
+and sufficient.
+\end{theorem}
+
+\term{Proof outline}
+Section~\ref{sec:safety} assigns a vector of permissible future losses
+to each history and makes refusals stationary. The obstacle is that
+infinitely many vectors are possible. Section~\ref{sec:restart} gives
+one reusable vector per stock level and a bound on successive threshold
+prices when reuse fails. Section~\ref{sec:finite} shows that every block
+of $B$ refills transmits this bound to every coordinate difference.
+An integer measuring the remaining progress bounds the tree depth,
+even as the factor approaches one. Section~\ref{sec:algorithm} establishes attainment
+and gives the algorithms. Sections~\ref{sec:examples} and~\ref{sec:bits}
+give the two matching calculations and the memory lower bound. All
+mathematical proofs are independent of solver correctness.
+
+\subsection{Prior work and scope}\label{sec:prior}
+
+The event model is the non-preemptive multiple-value queue of
+Andelman and Mansour~\cite[Sections 2 and 7]{am}, following barrier
+policies for quality-of-service switches~\cite{amz}. A stock unit is a
+free place. The same correspondence sends occupancy $b$ after an admission
+decision $x$ and a subsequent service batch $u$ to $[b+x-u]_+$, subject to
+$b+x\le B$, as in Yang, Wong and Hajiesmaili~\cite[Eq.~(1)]{ywh}.
+Here $u$ is an integer revealed after the decision. Charging on admission
+agrees with counting packets eventually transmitted if a drain can be
+appended. A ratio charged only on departures at each undrained prefix would
+be a different objective. The no-departure
+optimality theorem in \cite[Theorem 4.5]{ywh} and the fixed queue-length
+threshold optimization in \cite[Theorem 4.10]{ywh} address restricted
+problems. Their fractional and randomized results, including the
+$1+\ln D$ benchmark, involve different decisions or quantifiers.
+With no refills, the zero-cost case of the online selection model of
+Tan et al.~\cite{tybl} also has a fixed unit budget.
+
+There is a second physical interpretation in energy-harvesting
+scheduling~\cite[Section 2]{wzl}. Charge a battery to capacity before
+the first event. An offer is a packet that must be transmitted in its
+arrival slot at a cost of one energy unit or lost. A refill occupies a
+slot with one harvested unit and no packet. This restriction satisfies
+the schedulability assumption there. The lower bound in
+\cite[Theorem 2]{wzl} already uses a one-unit battery with immediate
+deadlines. It leaves open the optimum at each larger fixed capacity
+when a transmission may be deliberately skipped.
+
+Andelman and Mansour~\cite[Section 7]{am} discuss dynamic thresholds
+as a possible improvement on the asymptotic $\ln D+2$ guarantee.
+Our claim concerns exact realization at each capacity. Two unpublished
+predecessors in this project are relevant. The first (R15) already gives
+a fixed-$D$ asymptotic improvement and a separation from stock-only rules.
+The second (R15-Review) treats supply batches, derives a threshold form on
+a possibly infinite tree and finite approximation with slack, and obtains
+small-capacity results including $F_4(4)=464/63$. Its alternating
+refill and purchase argument precedes Section~\ref{sec:examples}.
+We rederive what we use. The step beyond these results is a bound
+independent of both the parameters $a,D$ and any approximation tolerance.
+
+Weighted automata encode an offline optimization by nondeterministic
+choices. Aminof, Kupferman and Lampert~\cite{akl} study competitiveness
+relative to a given configuration space and the benefit of extra memory.
+Finite-word synthesis from weighted specifications also addresses regret
+and exact choices over finite alphabets~\cite{flw}.
+The closest structural precedent for our credit vectors is the
+imperfect-information energy game of Degorre et al.~\cite[Section 3]{ddgrt}.
+For a finite rational price menu and rational $a$, announce the event,
+allow the controller to act, then branch secretly on the comparator's
+action. After clearing denominators, $a\,\ON-\OFF$ is an integer energy.
+Their construction tracks a minimum credit per hidden state and prunes
+dominated continuations by a well-quasi-order. The general fixed-credit
+problem can have very high complexity~\cite{perez}. In our game one
+cannot just clear denominators. For instance, at $B=1$, successive
+refusals of $p_j=2-2^{-j}$, $j\ge1$, transform the row $(2,3)$ into
+$(3-p_j,3)$ after $j$ events. This is an infinite strictly decreasing
+chain. Even for finite rational menus a bound growing with the scaled
+game would leave the uniform question open.
+
+Replenishment also appears in online budget allocation~\cite{yacp},
+black-box transfers for exogenous supply~\cite{klu}, and inventory balancing
+with shocks~\cite{fns}. These studies give algorithmic or large-inventory
+guarantees in more general allocation models. We specialize to one
+saturating stock, unit demands and a bounded positive price range, and
+optimize the strict deterministic prefix ratio at each finite capacity.
+
+Once the number of states is bounded, much of the arithmetic follows
+from established techniques. Parameter-dependent constraint matrices
+give rational functions on a fixed basis~\cite{zuidwijk,derval}.
+Rank bounds on determinant degrees also occur in the algebraic analysis
+of stochastic games~\cite{attia}. Here the factor multiplies only
+thresholds. Preserving their rational linear relations gives one proof
+of the precise dimension statement. We give a local perturbation proof
+as well.
+
+\input{safety}
+\input{restart}
+\input{finite}
+\input{algorithm}
+\input{examples}
+\input{bits}
+\input{verification}
+\input{references}
+\end{document}

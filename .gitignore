@@ -1,0 +1,12 @@
+/tmp/
+/lean/.lake/
+__pycache__/
+*.py[cod]
+*.olean
+*.ilean
+*.aux
+*.log
+*.out
+*.synctex.gz
+.DS_Store
+.venv/

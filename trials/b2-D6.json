@@ -1,0 +1,52 @@
+{
+ "B": 2,
+ "D": "6",
+ "a": "4",
+ "tree": {
+  "accept": {
+   "accept": {
+    "bid": "1",
+    "reject": {
+     "bid": "6",
+     "reject": {
+      "bid": "6",
+      "reject": {
+       "fill": {
+        "accept": {
+         "bid": "6",
+         "reject": "stop"
+        },
+        "bid": "1",
+        "reject": "stop"
+       }
+      }
+     }
+    }
+   },
+   "bid": "17/8",
+   "reject": {
+    "accept": {
+     "bid": "6",
+     "reject": {
+      "bid": "6",
+      "reject": {
+       "fill": {
+        "accept": {
+         "bid": "6",
+         "reject": "stop"
+        },
+        "bid": "1",
+        "reject": "stop"
+       }
+      }
+     }
+    },
+    "bid": "17/8",
+    "reject": "stop"
+   }
+  },
+  "bid": "1",
+  "reject": "stop"
+ },
+ "units": 1
+}

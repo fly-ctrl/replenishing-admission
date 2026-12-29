@@ -1,0 +1,243 @@
+\clearpage
+\section{Attainment and exact synthesis}\label{sec:algorithm}
+
+\subsection{The frontier}
+
+The rule that takes every offer when possible attains factor $D$. One
+certificate uses $P_x=D[x-n]_+$ at stock $n$ and threshold 1 whenever
+$n>0$. Refilling both stores cannot increase the positive stock gap.
+When both buy the gap is unchanged. If only the online player buys it
+can increase by at most one, paid for by $Dp\ge D$. At empty stock
+the slope is $D$. Thus $1\le\cA(D)\le D$, and
+$a\le\cD(a)\le\lambda^{B+1}$ by Lemma~\ref{lem:scale}.
+
+Feasibility is closed in $(a,D)$. For one proof, take a convergent
+sequence of feasible pairs. Discard states unreachable from the initial
+state of each table. There are finitely many labeled topologies of the
+bounded sizes, including the stock labels. Pass to a common topology.
+Along a link, the largest row entry can increase by at most $aD$.
+Every state is reached along a simple path of length below $\nc$.
+The nonnegative rows and thresholds therefore lie in a common compact
+box. Take a convergent subsequence. At a nonempty state the refusal
+condition is the closed disjunction
+\begin{equation}\label{eq:modes}
+    t=1\qquad\text{or}\qquad \Delta_iP\ge t\quad\text{for every }i<B .
+\end{equation}
+All other constraints are closed as well. The limiting table proves
+feasibility. This proves the attainment statements, including the
+implementation at the infimum in Theorem~\ref{th:main}.
+
+A useful quantitative check is to clip each new price $p$ to $\min(p,D)$
+when simulating an old strategy. If $D'\le mD$ with $m\ge1$, every original
+comparator payoff at the new prices is at most $m$ times its clipped
+payoff, and actual online earnings are at least the simulated earnings.
+The same legal actions therefore attain $ma$. More generally, if
+$\delta\ge0$ and $ma\le a'+\delta$, the loss beyond factor $a'$ on a
+word of at most $k$ events is at most $\delta\,\ON\le k\delta D'$.
+Passing to the closed finite-depth tests gives an
+alternative proof of attainment, used in the formalization. For $D'\ge D$
+and $a'\ge a$ we obtain
+\begin{equation}\label{eq:continuity}
+ \cA(D)\le\cA(D')\le (D'/D)\cA(D),\qquad
+ \cD(a')\ge (a'/a)\cD(a).
+\end{equation}
+In particular $\cA$ is continuous, $\cD$ is strictly increasing, and
+$\cA(\cD(a))=a$. For the last identity, any smaller attained factor would
+give a strictly greater span at $a$ by the second inequality.
+
+\subsection{An exact algorithm by linear systems}
+
+\begin{proof}[Proof of Theorem~\ref{th:front}, synthesis and complexity]
+Enumerate sizes up to $\nc$, label a starting state, assign stocks,
+and choose a refill successor and, where required, a purchase successor.
+Retain reachable graphs with consistent stocks. Choose one side of
+\eqref{eq:modes} at each positive stock. All constraints can now be written
+as simultaneous weak linear inequalities in the rows, thresholds and $D$
+at fixed $a$. Expand a minimum into both inequalities. At zero stock one
+can fix $t=D$. The only entries depending on $a$ occur in threshold
+columns, and depend affinely on it.
+
+\term{Rational target factor}
+Include $D\ge1$ and maximize $D$ over each of the systems. A nonempty
+system is bounded by the scale and simple-path estimates above. Its
+maximum is attained at a vertex. To find it one can enumerate square
+full-rank systems of tight constraints, solve, and retain precisely the
+feasible candidates. This works also on a lower-dimensional face, since
+at a vertex the active normals span the ambient space. Otherwise a
+sufficiently short line segment in a perpendicular direction would remain
+feasible. Every candidate is rational for rational $a$. The same argument
+with $D$ fixed shows that for any feasible pair the threshold and row
+entries can be chosen in any real subfield containing $a$ and $D$.
+
+\term{Piecewise rationality}
+For variable $a$, each nonsingular basis gives ratios of integer
+polynomials by Cramer's rule. The basis determinant and every coordinate
+numerator have degree at most the number of threshold columns. The
+slack in a remaining inequality has the same denominator and a numerator
+given, up to sign, by the bordered determinant including that inequality
+and the right-hand side. Its degree obeys the same bound. Split the
+factor axis at the real zeros of all nonzero determinants, all nonzero
+slack numerators, and the cross-products comparing the candidate $D$
+values after subtraction. On each open interval all relevant signs are
+fixed. At a boundary point one can use any valid nonsingular maximizing
+basis at that point. This gives finitely many rational functions, with
+singleton cells allowed.
+
+\term{Rational span}
+Fix $D\in\Q$ and remove its column. Restrict $a$ to $[1,D]$.
+For each topology and mode, form all bases and bordered determinants as
+above, clearing the input denominators. Include 1 and the real roots in
+$[1,D]$ of the nonzero polynomials. For any attained optimum $a_*>1$
+choose a vertex and a nonsingular basis there. If no nonidentically zero
+slack numerator vanished there, that basis would give feasible points
+immediately to its left. Identically zero slacks stay zero locally.
+This contradicts optimality. Hence the candidates include $a_*$, and the
+degree bound is $\nc$. At each candidate discard any basis whose
+determinant vanishes there, even if it is generically nonsingular.
+Test all remaining bases in that real field and retain a vertex for
+the least feasible factor. Output can consist of a defining integer
+polynomial with a rational isolating interval and rational functions of
+the selected root for all table entries, with nonzero denominators.
+
+\term{Bit cost}
+For $m$ states the number of choices of topology and mode is at most
+$m(B+1)^m m^{2m}2^m$. Each system has $O(Bm)$ variables and constraints,
+so at most $2^{O(Bm)}$ bases. Clearing denominators gives matrix entries
+of bit length $O(L+\log(B+1))$ or affine polynomials of that coefficient
+size. The determinant expansion bounds coefficient bit lengths by a
+polynomial in $B,m,L$, including the logarithm of a factorial.
+Interpolation at integer points or fraction-free elimination computes
+the polynomials within polynomial time per determinant. Square-free
+reduction and exact univariate isolation take polynomial time in degree
+and coefficient bit length~\cite{sag,sm}. To evaluate a sign at an isolated
+root, isolate the distinct roots of the product of its defining polynomial
+and the test polynomial. Common roots are detected by a gcd. Refinement
+to the separation of distinct roots requires only polynomially many bits,
+and a rational point in the remaining interval gives the sign. The same
+procedure compares two candidates. This can be done pairwise, so the
+number of systems and bases enters only to a constant power. Substituting
+$m\le\nc$ gives the stated bit bound. It is a coarse upper bound in the
+\emph{numerical} capacity $B$.
+\end{proof}
+
+\subsection{How much arithmetic must the thresholds contain?}\label{sec:spanproof}
+
+We give a second proof of the degree bound that applies to \emph{each}
+optimal table, whether or not its entries form a vertex. The number of
+states can overstate the arithmetic information in a table. Repetitions
+of one threshold and rational linear combinations need no additional
+generators.
+
+\begin{prop}[Dimension of the threshold span]\label{prop:dimension}
+Fix rational $D$ and put $u=\cA(D)$, $d=[\Q(u):\Q]$. Among all finite
+certificates at this optimum, the least dimension of the rational vector
+space generated by their thresholds is $d$. A table within the bound
+$\nc$ attains this minimum.
+\end{prop}
+\begin{proof}
+The field construction above gives the upper bound. For a first proof
+of the converse, discard unreachable states, which can only reduce the
+dimension. Choose a basis of $m$ actual thresholds. Replace each threshold
+in the fixed graph and mode by its rational linear expression in these
+$m$ variables. Keep the constraints fixing prices such as 1 as equations.
+The original solution survives and no better factor is introduced.
+The system at fixed factor is bounded, since each generator itself occurs
+as a threshold. The determinant argument for a rational span now has
+only $m$ parameter-dependent columns, so $d\le m$. If $u=1$ this follows
+directly from the initial threshold 1.
+
+Here is a second, local proof. Fix an optimal table and choose a basis
+$p_1,\ldots,p_m$ over $\Q$ of
+its threshold span $W$. We have $m\ge1$ since the initial state has price
+1. Suppose $m<d$, so $u>1$. Extend the coordinate functions of this basis
+to $\Q$-linear functions $\phi_j:\R\to\Q$. It would suffice to define
+them on the rational span of the finitely many numbers used below.
+
+Write $p$ as a column vector. Form the rational matrix $M$ with entries
+$M_{ij}=\phi_j(up_i)$. The characteristic polynomial has degree $m<d$,
+so $uI-M$ is invertible. For $t$ near $u$ put
+\[
+ c(t)=(tI-M)^{-1}(u-t)p,\qquad
+ G_t(x)=x+\sum_{j=1}^m c_j(t)\phi_j(x),\qquad
+ H_t(x)=G_t(x)/G_t(1).
+\]
+For each fixed $x$, $G_t(x)$ varies continuously with $t$ and $G_u(x)=x$.
+Thus the normalizing denominator stays nonzero locally. Each $H_t$ is
+$\Q$-linear and fixes the rational constants. The equation for $c(t)$
+gives $up_i+(Mc(t))_i=t(p_i+c_i(t))$. Consequently
+\[
+                     H_t(ux)=tH_t(x)\qquad(x\in W).
+\]
+
+Replace every price and row entry by its image under $H_t$ and use
+factor $t$. All equalities in the fixed system are preserved, since
+the only products involving $u$ are products with thresholds, and $1,D$
+are rational. Each strictly positive slack remains positive near $u$
+by continuity in $t$. There are finitely many constraints, so one
+neighborhood suffices for all. This argument uses no monotonicity or
+continuity of $H_t$ as a function of $x$. Taking $1<t<u$ sufficiently
+close now contradicts optimality. This proves the lower bound and
+completes Theorem~\ref{th:front}.
+\end{proof}
+
+In particular, the four-unit table at $D=6$ spans five dimensions.
+The dimension counts generators over $\Q$, separately from the mutable
+state bits in Section~\ref{sec:bits}. Empty-stock labels can be fixed at
+$D$ without affecting the minimum, since the initial threshold is 1.
+
+\subsection{A smaller search in practice}\label{sec:practical}
+
+The implementation uses a finite tree with optional returns, avoiding
+enumeration of arbitrary graphs. The following description also explains
+which solver queries are necessary conditions. Introduce $r_n,v_n$ and
+$U_n$ symbolically using \eqref{eq:restart}. Require $r_B=0$, $r_0\ge BD$,
+$v_0=D$, nonnegative costs, monotone $v_n\ge1$, and, for $n>0$,
+\begin{equation}\label{eq:anchormode}
+ \begin{split}
+ &\bigl(v_n=1,\ r_n=[r_{n-1}-a]_+\bigr)\quad\text{or}\\
+ &\bigl(r_n+av_n=r_{n-1},\ r_n\ge Bv_n\bigr).
+ \end{split}
+\end{equation}
+These are necessary by the restart and purchase results. They themselves
+justify all root purchase links by the inequalities used in
+Proposition~\ref{prop:spine}. Only root refills need further exploration.
+
+On an exposed edge either return to its stock's root, testing all columns,
+or open a new labeled child subject to the incoming allowance and the
+local conditions. A disabled parent has no active descendants. At a new
+state of stock $n$ add the valid inequalities
+\[
+   \Delta_iP\le D,\qquad P_B+at\ge r_{n-1},\qquad
+   P_{B-j}\ge r_{n+j}\quad(0\le j\le B-n).
+\]
+They follow from the maintained cap, \eqref{eq:bill}, and $j$ consecutive
+refills. A child of full stock always returns to zero credit. A purchase
+from stock one can return to $U_0$. Indeed $T_tP$ has differences at most
+$D$ and last column at least $r_0$ by the added inequalities. A branch
+must return after at most $\dc$ new states below a root. Early returns
+are allowed at every depth.
+
+For fixed rational $a$, maximize $D$ on a partial tree with the remaining
+edges unconstrained. This gives an upper bound since any feasible policy
+has such a completion. At an optimal assignment try to close each
+reachable edge with \emph{any one} represented state of the required
+stock whose entire row fits. A successful closure, checked separately,
+matches the upper bound. Otherwise expand the missing edges and repeat.
+A second search may impose extra closure constraints to find a better
+assignment at the same objective. Its failure has no force as a bound.
+Every failed iteration expands at least one new position. With complete
+exact solvers and no resource limits the guarded tree is finite and its
+fully expanded version is sufficient. In experiments the general search
+can produce different sizes even at the same objective.
+
+For fixed rational $D$, one can query the same tree over real polynomial
+constraints with variable $a$. The program first brackets using rational
+factor queries and proposes roots by rational interpolation. It also
+offers enumeration by polynomial degree and coefficient height. Each
+candidate requires two separate checks. A strict inequality $a<a_*$
+must become infeasible on a necessary relaxation, and a verified table
+must be found at $a_*$. Solving tight equations from a nearby rational
+table can accelerate the latter. An interpolation fit, a failed extra
+closure, a timeout, and a depth limit never establish a boundary. The
+complexity bound above applies to the explicit basis algorithm, with
+no corresponding runtime assertion about these solver heuristics.

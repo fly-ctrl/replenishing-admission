@@ -1,0 +1,232 @@
+\section{One continuation for every hidden stock}\label{sec:safety}
+
+At online stock $n$, a row $P=(P_0,\ldots,P_B)$ assigns an allowance to
+each possible offline stock $x$. The intended bound for a continuation is
+$\OFF_x-a\,\ON_n\le P_x$. All columns refer to the \emph{same} online
+continuation. Order rows coordinatewise, add a scalar to all columns, and
+write $\Delta_iP=P_{i+1}-P_i$ for $0\le i<B$. Call a row increasing if
+its differences are nonnegative, allowing equality.
+
+Define the refill, refusal and purchase transformations by
+\begin{align}
+ (CP)_x&=P_{\max(0,x-1)},\label{eq:C}\\
+ (R_pP)_x&=
+ \begin{cases}
+ \min\{P_x,P_{x+1}-p\}&x<B,\\
+ P_B&x=B,
+ \end{cases}
+ & T_pP&=R_pP+ap.\label{eq:R}
+\end{align}
+The two terms in the minimum express waiting at $x$ and buying from $x+1$.
+Both $CP$ and $R_pP$ preserve increasing rows. For each coordinate,
+$T_pP$ is nondecreasing in $p$ since its affine slopes are $a$ and $a-1$.
+At a refill, an offline player at zero moves to one. The convention
+$(CP)_0=P_0$ is safe because starting the continuation at zero can only
+hurt that player. At the opposite end, an increasing row ensures that
+$(CP)_B=P_{B-1}$ also covers an overflow from $B$.
+
+\subsection{Local certificates}
+
+Each state has stock $n$, a price $t\in[1,D]$, a row $P$, and successor
+states with rows $U$ on refill and $V$ on purchase. The latter is required
+only at positive stock. Start in a full state with zero row. The required
+stock labels for the successors are $n^+$ and $n-1$. Impose
+\begin{equation}\label{eq:tests}
+\begin{aligned}
+ &P\ge0,\qquad \Delta_iP\ge0,\qquad U\le CP,\\
+ &n=0 \ \Longrightarrow\ \Delta_iP\ge D,\\
+ &n>0,\ t>1\ \Longrightarrow\ \Delta_iP\ge t,\\
+ &n>0\ \Longrightarrow\ V\le T_tP .
+\end{aligned}
+\end{equation}
+Each difference condition holds for every $i<B$. Empty states always
+refuse. At a positive stock, take all prices $p\ge t$, including equality.
+During a refusal the state stays fixed. In particular, $t=1$ imposes
+\emph{no} extra slope constraint at positive stock.
+
+\begin{lemma}[Soundness]\label{lem:sound}
+A closed table satisfying \eqref{eq:tests} gives a policy satisfying
+\eqref{eq:criterion}.
+\end{lemma}
+\begin{proof}
+For any realized path, let $x$ be the comparator's current stock and let
+$P$ be the current row. The invariant is $P_x\le a\,\ON-\OFF$.
+The refill test gives $U_{\min(B,x+1)}\le P_x$, using monotonicity at
+overflow. A refusal allows the comparator to gain $p$ only by dropping one
+column, where the row decreases by at least $p$. On a purchase, $V_x\le
+P_x+at$ if the comparator waits, and $V_{x-1}\le P_x+(a-1)t$ if both buy.
+These bounds hold also with $p$ in place of $t$. Thus the invariant starts
+at equality and persists. Its left side is nonnegative whenever the word ends.
+\end{proof}
+
+\term{An example with three rows}
+For $B=2$, $D=5$ and $a=4$, use one state at each stock. In stock
+order $2,1,0$ take $t=1,2,5$ and rows $(0,0,0)$, $(0,2,4)$ and
+$(2,7,12)$. For instance, buying at stock one permits
+$T_2(0,2,4)=(8,10,12)$, which covers the entire last row.
+A refill from zero permits $(2,2,7)$, which covers $(0,2,4)$.
+The rule in Section~\ref{sec:intro} uses a fourth state and improves
+the certified factor from 4 to $c$.
+
+\subsection{Closed sets of viable rows}
+
+Let $\V_n^0$ consist of all nonnegative rows. Recursively, $P\in\V_n^{k+1}$
+means $P\ge0$, $CP\in\V_{n^+}^{k}$, and
+\begin{equation}\label{eq:ok}
+ \forall p\in[1,D]\quad
+ R_pP\in\V_n^k
+ \quad\text{or}\quad
+ \bigl(n>0\ \text{and}\ T_pP\in\V_{n-1}^k\bigr).
+\end{equation}
+Write $\V_n=\bigcap_{k\ge0}\V_n^k$ and call its rows viable. This recursion
+is defined on all rows. We use increasing rows when interpreting it as a
+sufficient condition.
+
+\begin{lemma}[Viability]\label{lem:viable}
+These sets are upward closed and topologically closed, and the finite-depth
+sets decrease with $k$. For a viable row the refill and offer tests remain
+valid with $\V$ in place of $\V^k$. A full-history continuation with
+allowance $P$ simultaneously for all comparator stocks implies $P\in\V_n$.
+In particular, feasibility implies $0\in\V_B$.
+\end{lemma}
+\begin{proof}
+All three transformations are continuous and order preserving in $P$.
+Induction gives the closure assertions using an arbitrary intersection over
+offers and a finite union over actions. Truncation gives nesting. At a fixed
+offer, if all legal replies failed, the maximum of their finite failure
+depths would contradict \eqref{eq:ok}. There are at most two replies.
+Conversely, nonnegativity, a viable refill successor and a viable choice
+for each offer imply viability by the definition at every $k$.
+
+For a given continuation, the empty suffix forces $P\ge0$. After a refill,
+use the previous comparator stock $\max(0,x-1)$ to justify column $x$.
+At $x=0$ the actual post-refill stock is one, which dominates zero.
+After an offer, append either comparator bit to the same public decision.
+This gives exactly the two bounds in \eqref{eq:R} on the residual rule.
+Induct on $k$. At the full start, the original guarantee for $x=B$ also
+holds for every smaller $x$. For fixed bits, a larger initial stock can
+execute all successful purchases made by the smaller one. Any extra purchase
+at a time when the latter is empty leaves at least as much stock as the
+smaller process has.
+\end{proof}
+
+For an increasing viable row the tests also suffice as a continuation
+bound. At each public prefix take a viable action and carry forward the
+corresponding transformed row. Increasing rows stay increasing.
+The one-event inequalities used in the soundness proof telescope along
+any finite word, with the initial column as the allowance. This construction
+can retain a real row. The remaining issue is to bound the number of
+different continuations.
+
+\term{Losing one unit}
+If $P\in\V_{n+1}$, then $P+aD\in\V_n$. This follows at each finite depth
+by simulating with one unit less. Refills preserve or close the gap, as do
+common actions. If a purchase at price $p$ becomes impossible, refuse and
+the stocks agree. The allowance then covers the missing $ap\le aD$.
+Formally, the three transformations commute with scalar additions and
+$R_p(P+aD)\ge T_pP$. In particular, when $n>0$ and $P\in\V_n$,
+\begin{equation}\label{eq:top}
+ T_DP\in\V_{n-1}.
+\end{equation}
+If a viable choice at $D$ was refusal, apply the one-unit argument to
+$R_DP$.
+
+\subsection{Normalizing the threshold}\label{sec:norm}
+
+After $B$ refusals at a common price $t$ the row is
+\begin{equation}\label{eq:sat}
+ (\sat_tP)_x=(R_t^BP)_x=\min_{x\le y\le B}\{P_y-(y-x)t\}.
+\end{equation}
+Indeed, $j$ steps restrict $y$ to $y\le x+j$. This is the largest row
+below $P$ with differences at least $t$. It keeps the last column, is
+nonincreasing in $t$, and is $B$-Lipschitz in the maximum norm as $t$ varies.
+A crucial local fact is
+\begin{equation}\label{eq:coord}
+ \Delta_i(R_tP)\le\max(\Delta_iP,t).
+\end{equation}
+The new $(i+1)$st column is at most $P_{i+1}$. Subtract either possible
+new $i$th column to get the claim. The same bound holds for $\sat_t$ by
+iteration and for $T_t$ by translation.
+
+\begin{lemma}[Minimal normalized action]\label{lem:norm}
+For increasing $P\in\V_n$ there are $1\le t\le D$ and an increasing
+$Q\in\V_n$ with $Q\le P$, $Q_B=P_B$ and
+$\Delta_iQ\le\max(\Delta_iP,t)$ for every $i$. At zero stock take $t=D$
+and all differences at least $D$. At positive stock,
+\[
+ T_tQ\in\V_{n-1},\qquad
+ t>1\ \Longrightarrow\ \Delta_iQ\ge t,\qquad
+ Q+au\notin\V_{n-1}\quad(1\le u<t).
+\]
+\end{lemma}
+\begin{proof}
+At zero stock repeated $D$ offers force $Q=\sat_DP$. At positive stock,
+if $T_1P$ is viable use $t=1$ and $Q=P$. Otherwise $B$ offers of 1 force
+refusals. After each refusal the row only decreases, so an infeasible
+purchase stays infeasible. Hence $\sat_1P$ is viable.
+
+Consider the set of $s\in[1,D]$ satisfying
+\[
+ \sat_sP\in\V_n,\qquad
+ \sat_vP+av\notin\V_{n-1}\quad(1\le v<s).
+\]
+It contains 1. Its supremum $t$ belongs to it. The first condition follows
+by continuity and closedness. For any fixed $v<t$ some member exceeds
+$v$, giving the second condition. Put $Q=\sat_tP$. Since $Q\le\sat_uP$
+for $u<t$, upward closure gives the asserted minimality.
+
+Here $T_tQ=Q+at$. If this purchase were infeasible, \eqref{eq:top} would
+give $t<D$. By closedness choose $p>t$ close enough that $p\le D$ and
+$Q+ap$ is still infeasible. From $Q$ all $B$ consecutive offers at $p$
+force refusals since every intermediate purchase row is at most $Q+ap$.
+Thus $\sat_pQ$ is viable, and so is the larger row $\sat_pP$.
+For $t\le v<p$ we have $\sat_vP+av\le Q+ap$, which rules out all the
+additional purchases needed to put $p$ in the set. This contradicts
+maximality of $t$. The remaining claims follow from \eqref{eq:sat} and
+\eqref{eq:coord}.
+\end{proof}
+
+\subsection{Finite obstructions and supply bounds}\label{sec:neg}
+
+\begin{prop}[Rational obstruction]\label{prop:trial}
+If $0\notin\V_B$, a finite tree using only rational legal offers, unit
+refills and stopping nodes defeats every deterministic policy. Its only
+branching observations are the online purchases or refusals.
+\end{prop}
+\begin{proof}
+Some finite-depth test fails. For failure at $(k,n,P)$ construct a tree
+forcing $\OFF_x>P_x+a\,\ON_n$ for some $x\le B$ on each completed play.
+A negative column permits immediate stopping. A failed refill test prefixes
+a refill to the smaller tree. For its selected column $x$ use the previous
+stock $\max(0,x-1)$ and comparator monotonicity.
+
+Otherwise, a price $p$ makes all legal replies fail. The refusal successor
+still fails for a sufficiently close rational $q\le p$, by closedness
+(take $q=1$ at the left endpoint). A purchase, if legal, still fails by
+monotonicity of $T_pP$ in $p$ and upward closure. Attach the smaller trees
+for the replies. Once the reply and the rest of the play are known, choose
+the term attaining the minimum in the selected column of $R_qP$. This
+prepends one legal comparator decision, either starting in the same column
+or buying from one higher. The purchase case also charges the online
+price. This is induction on depth. At the root any smaller witnessing
+stock can be replaced by the full stock using the same comparator bits.
+\end{proof}
+
+Together with the finite realization proved below, the tree gives a
+useful quantifier check. Let $c(w)$ count either all refill units or the
+maximal nonempty runs of refills. For any one $a$, the following test is
+equivalent to feasibility over the entire real interval. For every
+$M\in\N$ and finite $S\subseteq\Q$ allow a separate policy, required to
+work only on words with $c(w)\le M$ and legal prices in $S$. Necessity
+is immediate. On failure the single tree supplies a finite menu and a
+uniform bound on path length, hence on either supply count. In particular,
+if $A_{B,M}^{c}(D)$ is the infimum with that supply bound and all real
+prices, then
+\begin{equation}\label{eq:budget}
+ \cA(D)=\sup_{M\ge0} A_{B,M}^{c}(D).
+\end{equation}
+All infima here are finite by the greedy bound in Section~\ref{sec:algorithm}.
+Any factor strictly above the right side passes every bounded
+test and therefore works globally. The other direction follows by
+restriction. The equality alone gives no finite $M$ at which the limit
+must be attained.
